@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Little Strings Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <img class="hero-image" src="assets/practice-room.png" alt="Parent and child in a home violin practice space" />
+        <div class="hero-overlay">
+          <p class="eyebrow">Parent-guided beginner violin</p>
+          <h1>Little Strings Studio</h1>
+          <p class="hero-copy">
+            A research-informed path for teaching a six-year-old from first violin habits to early music reading.
+          </p>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar" aria-label="Curriculum navigation">
+          <div class="profile-panel">
+            <div>
+              <p class="panel-label">Student</p>
+              <h2 id="student-name">New violinist</h2>
+            </div>
+            <button class="secondary-button" id="edit-profile" type="button">Edit</button>
+          </div>
+
+          <section class="progress-panel">
+            <div class="progress-row">
+              <span>Program progress</span>
+              <strong id="progress-percent">0%</strong>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div id="progress-fill"></div>
+            </div>
+            <p id="progress-detail">0 of 0 skills marked ready.</p>
+          </section>
+
+          <nav class="phase-nav" id="phase-nav"></nav>
+        </aside>
+
+        <section class="workspace">
+          <div class="topbar">
+            <div class="tabs" role="tablist" aria-label="App views">
+              <button class="tab is-active" data-view="lesson" role="tab" type="button">Lesson</button>
+              <button class="tab" data-view="practice" role="tab" type="button">Practice</button>
+              <button class="tab" data-view="visuals" role="tab" type="button">Visuals</button>
+              <button class="tab" data-view="reading" role="tab" type="button">Reading</button>
+              <button class="tab" data-view="research" role="tab" type="button">Research</button>
+            </div>
+            <button class="secondary-button" id="reset-progress" type="button">Reset</button>
+          </div>
+
+          <section class="view is-active" id="lesson-view">
+            <section class="start-panel" aria-label="Where to start">
+              <div class="start-copy">
+                <p class="panel-label" id="guide-label">Start here</p>
+                <h2 id="guide-title">Begin with the first foundation skill.</h2>
+                <p id="guide-body"></p>
+              </div>
+              <div class="start-actions">
+                <button class="primary-button" id="go-next" type="button">Go to next skill</button>
+                <div class="legend" aria-label="Skill labels">
+                  <span><b class="dot foundation-dot"></b>Foundation</span>
+                  <span><b class="dot current-dot"></b>Current focus</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="foundation-panel" aria-label="Foundation sequence">
+              <div>
+                <p class="panel-label">Foundation sequence</p>
+                <h3>Protect these before you chase songs.</h3>
+              </div>
+              <div class="foundation-steps" id="foundation-steps"></div>
+            </section>
+
+            <div class="lesson-grid">
+              <article class="lesson-main">
+                <div class="lesson-header">
+                  <p class="panel-label" id="phase-kicker">Phase</p>
+                  <div class="skill-tags" id="skill-tags"></div>
+                  <h2 id="skill-title">Choose a skill</h2>
+                  <p id="skill-summary"></p>
+                </div>
+                <div class="status-controls" aria-label="Skill status">
+                  <button class="status-button" data-status="not-started" type="button">Not started</button>
+                  <button class="status-button" data-status="practicing" type="button">Practicing</button>
+                  <button class="status-button" data-status="ready" type="button">Ready</button>
+                </div>
+                <div class="detail-list" id="skill-details"></div>
+              </article>
+
+              <aside class="lesson-side">
+                <section class="side-section visual-side">
+                  <p class="panel-label">Visual cue</p>
+                  <div id="lesson-visual"></div>
+                </section>
+                <section class="side-section">
+                  <p class="panel-label">Move-on gate</p>
+                  <ul class="check-list" id="move-on-list"></ul>
+                </section>
+                <section class="side-section">
+                  <p class="panel-label">Parent cue</p>
+                  <p id="parent-cue"></p>
+                </section>
+                <section class="side-section">
+                  <label class="note-label" for="family-note">Family note</label>
+                  <textarea id="family-note" rows="6" placeholder="What worked today? What needs another playful pass?"></textarea>
+                </section>
+              </aside>
+            </div>
+          </section>
+
+          <section class="view" id="practice-view">
+            <div class="section-heading">
+              <div>
+                <p class="panel-label">Today</p>
+                <h2>Practice Builder</h2>
+              </div>
+              <p class="view-intro">Short, frequent, successful reps beat long sessions. Start with 8 to 12 minutes.</p>
+            </div>
+            <div class="practice-grid" id="practice-grid"></div>
+            <article class="routine-card">
+              <h3>Suggested 10-minute rhythm</h3>
+              <ol>
+                <li>One minute: bow, violin, and listening setup.</li>
+                <li>Two minutes: body map, rest position, playing position, or bow hold.</li>
+                <li>Three minutes: the current skill in tiny repetitions.</li>
+                <li>Two minutes: a game that hides the repetition.</li>
+                <li>Two minutes: review something he can already do well.</li>
+              </ol>
+            </article>
+          </section>
+
+          <section class="view" id="visuals-view">
+            <div class="section-heading">
+              <div>
+                <p class="panel-label">Show me</p>
+                <h2>Visual Reference</h2>
+              </div>
+              <p class="view-intro">Quick parent demo cards for posture, violin parts, bowing, rhythm, and reading concepts.</p>
+            </div>
+            <div class="visual-gallery" id="visual-gallery"></div>
+          </section>
+
+          <section class="view" id="reading-view">
+            <div class="section-heading">
+              <div>
+                <p class="panel-label">Music literacy</p>
+                <h2>Reading Path</h2>
+              </div>
+              <p class="view-intro">Reading begins as sound, movement, pattern, and symbol matching before staff fluency.</p>
+            </div>
+            <div class="reading-path" id="reading-path"></div>
+          </section>
+
+          <section class="view" id="research-view">
+            <div class="section-heading">
+              <div>
+                <p class="panel-label">Why this works</p>
+                <h2>Research Base</h2>
+              </div>
+              <p class="view-intro">A practical synthesis for a beginner reader learning violin at home with a musically literate parent.</p>
+            </div>
+            <div class="research-grid" id="research-grid"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="profile-dialog">
+      <form method="dialog" class="dialog-card">
+        <h2>Student profile</h2>
+        <label>
+          Child's name
+          <input id="name-input" type="text" maxlength="40" placeholder="New violinist" />
+        </label>
+        <label>
+          Current lesson length
+          <select id="session-input">
+            <option value="8">8 minutes</option>
+            <option value="10" selected>10 minutes</option>
+            <option value="12">12 minutes</option>
+            <option value="15">15 minutes</option>
+          </select>
+        </label>
+        <div class="dialog-actions">
+          <button class="secondary-button" value="cancel" type="submit">Cancel</button>
+          <button class="primary-button" id="save-profile" value="default" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
